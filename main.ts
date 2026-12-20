@@ -44,6 +44,8 @@ function parseNomination(raw: Buffer): string[] {
     fail(`${NOMINATION} must name between 1 and 100 bounties`);
   }
   const distinct = new Set<string>();
+  // Each address is checked on its own before it joins the set, so a
+  // malformed item is reported by name instead of failing silently.
   for (const item of named) {
     if (typeof item !== "string" || !ADDRESS_PATTERN.test(item)) {
       fail(`unrecognised bounty address: ${JSON.stringify(item)}`);
